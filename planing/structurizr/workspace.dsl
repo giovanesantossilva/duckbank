@@ -14,13 +14,13 @@ workspace "The Only Ducks" " DuckBank" {
             gateway = container "API Gateway" "Handles routing and rate limiting" "Kong" {
                 tags "Gateway"
             }
-            authService = container "Auth Service" "Handles authentication and sessions" "Symfony" {
+            authService = container "Auth Service" "Handles authentication and sessions" "" {
                 tags "Service"
             }
-            userService = container "User Service" "Handles user data and lifecycle" "Symfony 7 / PHP 8+" {
+            userService = container "Customer Service" "Handles customer data and lifecycle" "Symfony 7 / PHP 8+" {
                 tags "Service"
             }
-            accaountService = container "Account Service" "Handles accounts and balances" "Go Lang" {
+            accaountService = container "Account Service" "Handles accounts and balances" "Symfony 7 / PHP 8+" {
                 tags "Service"
             }
             transactionService = container "Transaction Service" "Handles transactions and transfers" "Go Lang" {

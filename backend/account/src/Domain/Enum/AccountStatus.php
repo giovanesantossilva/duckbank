@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Domain\Account;
+namespace App\Domain\Enum;
 
 enum AccountStatus: string
 {
     case PENDING = 'PENDING';
     case ACTIVE = 'ACTIVE';
     case BLOCKED = 'BLOCKED';
-    case CLOSED = 'CLOSED';
+//    case CLOSED = 'CLOSED';
 
     /**
      * @return string

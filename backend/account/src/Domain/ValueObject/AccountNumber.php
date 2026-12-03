@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Domain\Account;
+namespace App\Domain\ValueObject;
+
+use App\Domain\Exception\AccountNumberException;
 
 final class AccountNumber
 {

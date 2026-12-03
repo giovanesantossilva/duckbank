@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Domain\Account;
+namespace App\Domain\Enum;
+
+use App\Domain\Exception\AccountTypeException;
 
 enum AccountType: string
 {

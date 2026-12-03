@@ -1,1 +1,1 @@
-# DuckBank Infrastructure
+# DuckBank - Infrastructure

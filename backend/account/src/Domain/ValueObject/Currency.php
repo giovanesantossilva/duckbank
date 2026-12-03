@@ -1,6 +1,9 @@
 <?php
 
-namespace App\Domain\Account;
+namespace App\Domain\ValueObject;
+
+use App\Domain\Enum\CurrencyCode;
+use App\Domain\Exception\CurrencyException;
 
 final class Currency
 {
@@ -10,7 +13,7 @@ final class Currency
         string $currency
     ) {
         $value = CurrencyCode::tryFrom(strtoupper($currency));
-        if (!in_array($value, [CurrencyCode::BRL, CurrencyCode::USD], true)) {
+        if (!$value) {
             throw new CurrencyException();
         }
         $this->value = $value->getValue();

@@ -1,19 +1,25 @@
 <?php
 
-namespace App\Domain\Account;
+namespace App\Domain\Entity;
 
 use App\Domain\Entity;
+use App\Domain\Enum\AccountStatus;
+use App\Domain\Enum\AccountType;
+use App\Domain\Exception\AccountStatusException;
+use App\Domain\Identity;
+use App\Domain\ValueObject\AccountNumber;
+use App\Domain\ValueObject\Currency;
 
 final class Account extends Entity
 {
     public function __construct(
-        AccountId $id,
-        private CustomerId $customerId,
-        private AccountNumber $number,
-        private AccountType $type,
+        Identity $id,
+        private readonly Identity $customerId,
+        private readonly AccountNumber $number,
+        private readonly AccountType $type,
         private AccountStatus $status,
-        private Currency $currency,
-        private \DateTimeImmutable $createdAt,
+        private readonly Currency $currency,
+        private readonly \DateTimeImmutable $createdAt,
         private \DateTimeImmutable $updatedAt
     )
     {
@@ -21,12 +27,11 @@ final class Account extends Entity
     }
 
     public static function create(
-        string $customerId, string $accountNumber, string $accountType, string $currency
+        Identity $accountId, string $customerId, string $accountNumber, string $accountType, string $currency
     ): self
     {
-        $accountId = AccountId::create();
         $accountNumber = new AccountNumber($accountNumber);
-        $customerId = new CustomerId($customerId);
+        $customerId = new Identity($customerId);
         $accountType = AccountType::fromString($accountType);
         $accountStatus = AccountStatus::PENDING;
         $currency = new Currency($currency);
@@ -37,7 +42,7 @@ final class Account extends Entity
     public function activate(): void
     {
         if ($this->getStatus() !== AccountStatus::PENDING) {
-            throw new \RuntimeException('Account not possible to activate');
+            throw new AccountStatusException('Account not possible to activate');
         }
         $this->status = AccountStatus::ACTIVE;
         $this->updatedAt = new \DateTimeImmutable();
@@ -46,7 +51,7 @@ final class Account extends Entity
     public function block(): void
     {
         if ($this->getStatus() !== AccountStatus::ACTIVE) {
-            throw new \RuntimeException('Account not possible to block');
+            throw new AccountStatusException('Account not possible to block');
         }
         $this->status = AccountStatus::BLOCKED;
         $this->updatedAt = new \DateTimeImmutable();
@@ -55,13 +60,13 @@ final class Account extends Entity
     public function unblock(): void
     {
         if ($this->getStatus() !== AccountStatus::BLOCKED) {
-            throw new \RuntimeException('Account not possible to unblock');
+            throw new AccountStatusException('Account not possible to unblock');
         }
         $this->status = AccountStatus::ACTIVE;
         $this->updatedAt = new \DateTimeImmutable();
     }
 
-    public function getCustomerId(): CustomerId
+    public function getCustomerId(): Identity
     {
         return $this->customerId;
     }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Account;
+namespace App\Domain\Enum;
 
 enum CurrencyCode: string
 {

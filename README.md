@@ -1,7 +1,21 @@
-# DuckBank
+# DuckBank - Product Discovery
 
-DuckBank is a white-label digital banking system developed for study purposes, focused on applying modern concepts of software engineering, distributed systems, software architecture, and industry best practices.
+### 1. Product Vision
 
-The project is designed as a technical laboratory for exploring the development and operation of a digital banking platform using modern architectural patterns and technologies.
+DuckBank is a digital financial platform that provides banking and financial services to individuals and businesses.
 
-The main goal is not to build a production-ready banking system, but to provide a realistic environment for studying complex software engineering challenges such as microservices, distributed transactions, event-driven architecture, data consistency, observability, security, resilience, and scalability.
+The platform will allow users to manage accounts, transfer funds, make payments, use virtual cards, track simulated investments, and apply for simulated loans.
+
+The project's goal is to build a modular, secure, scalable, and resilient financial platform using a microservices architecture and modern software engineering best practices.
+
+In addition to meeting functional requirements, DuckBank will be developed as a practical laboratory for applying software architecture, infrastructure, distributed systems, and site reliability engineering (SRE) principles.
+
+### 2. Product Objectives
+
+#### 2.1 Business Objectives
+
+#### 2.2 Technical Objectives
+
+### 3. Target Audience
+
+#### Individual Customers
